@@ -1,0 +1,168 @@
+:root {
+    /* 星乃一歌的主題色 (藍色系) 混合溫馨的夕陽色 */
+    --primary-color: #3B4278; /* 深藍星空 */
+    --accent-color: #89C4F4; /* 淺藍 */
+    --warm-gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    --text-color: #4a4a4a;
+    --card-bg: rgba(255, 255, 255, 0.75);
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    background: var(--warm-gradient);
+    overflow: hidden;
+}
+
+/* 背景動畫容器 */
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.music-note {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 24px;
+    animation: floatUp 10s linear infinite;
+}
+
+/* 主要卡片設計 - 玻璃擬態 */
+.card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 
+                0 5px 15px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.decoration-star {
+    font-size: 2rem;
+    color: #FFD700;
+    margin-bottom: 10px;
+    animation: twinkle 3s infinite;
+}
+
+h2 {
+    font-size: 0.9rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin: 20px 0;
+    min-height: 60px; /* 防止文字跳動 */
+}
+
+/* 下拉選單與按鈕 */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+select {
+    appearance: none;
+    background: white;
+    border: 2px solid var(--accent-color);
+    padding: 12px 35px 12px 20px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-weight: bold;
+    color: var(--primary-color);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s;
+}
+
+select:hover {
+    box-shadow: 0 0 10px rgba(137, 196, 244, 0.4);
+}
+
+.select-wrapper i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    pointer-events: none;
+}
+
+.warm-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(59, 66, 120, 0.3);
+}
+
+.warm-btn:hover {
+    background: #4B5296;
+    transform: scale(1.05);
+}
+
+.warm-btn:active {
+    transform: scale(0.95);
+}
+
+/* 動畫定義 */
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+@keyframes typeCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--primary-color); }
+}
+
+/* 打字機效果的光標 */
+.cursor {
+    border-right: 3px solid var(--primary-color);
+    animation: typeCursor 0.75s step-end infinite;
+}

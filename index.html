@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ichika's Warm Hello World</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-animation">
+        </div>
+
+    <main class="card glass-effect">
+        <header>
+            <div class="decoration-star"><i class="fa-solid fa-star"></i></div>
+            <h2>Global Greetings</h2>
+        </header>
+
+        <div class="content-area">
+            <h1 id="greeting-text"></h1>
+            <p id="sub-text" class="fade-in">等待您的指令...</p>
+        </div>
+
+        <div class="controls">
+            <div class="select-wrapper">
+                <select id="lang-select">
+                    <option value="ja">日本語 (Japanese)</option>
+                    <option value="en">English</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="ichika">星乃一歌 Special</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            
+            <button id="speak-btn" class="warm-btn">
+                <i class="fa-solid fa-music"></i> 聆聽問候
+            </button>
+        </div>
+        
+        <audio id="ichika-audio" src="ichika.mp3"></audio>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
